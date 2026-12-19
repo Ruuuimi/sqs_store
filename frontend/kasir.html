@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Kasir | SQS Store</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body data-page="kasir" class="app" style="visibility: hidden">
+  <aside class="side">
+    <div class="logo">
+      <i class="c"></i><i class="s"></i><i class="t"></i>
+    </div>
+    <h1>SQS<br />Store</h1>
+    <nav>
+      <a href="./#dashboard">Dashboard</a><a href="kasir" class="on">Kasir</a><a href="./#produk">Produk</a><a
+        href="./#pembelian">Pembelian</a><a href="./#kadaluarsa">Kadaluarsa</a>
+    </nav>
+    <p class="who"><span id="user"></span></p>
+    <button id="logout">Keluar</button>
+  </aside>
+  <main>
+    <header class="top">
+      <h2>Kasir</h2>
+    </header>
+    <div class="pos">
+      <section>
+        <input id="q" placeholder="Cari produk..." />
+        <div id="grid" class="grid"></div>
+      </section>
+      <section class="form">
+        <h3>Keranjang</h3>
+        <ul id="cart" class="cart"></ul>
+        <p class="tot">Total <b id="total">Rp 0</b></p>
+        <div class="cols">
+          <label>Metode bayar<select id="metode">
+              <option>Cash</option>
+              <option>QRIS</option>
+            </select></label>
+          <label>Saluran<select id="saluran">
+              <option>Offline</option>
+              <option>Online</option>
+            </select></label>
+        </div>
+        <label id="uang-wrap">Uang diterima<input type="number" id="uang" min="0" /></label>
+        <p id="kembali" class="hint"></p>
+        <button id="bayar" class="pri">Bayar</button>
+      </section>
+    </div>
+  </main>
+  <div id="toast" class="toast" hidden></div>
+  <script src="js/app.js"></script>
+</body>
+
+</html>

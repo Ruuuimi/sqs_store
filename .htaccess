@@ -1,0 +1,11 @@
+Options -Indexes
+DirectoryIndex index.php
+RewriteEngine On
+
+RewriteCond %{THE_REQUEST} \s/(?:[^\s?]*/)?(backend|database|frontend)(/|\s|\?) [NC]
+RewriteRule ^ - [F]
+
+RewriteRule ^api/([a-z]+)$ backend/api/$1.php [L,QSA]
+RewriteRule ^(css|js)/(.+)$ frontend/$1/$2 [L]
+RewriteRule ^login$ index.php?p=login [L]
+RewriteRule ^kasir$ index.php?p=kasir [L]
